@@ -10,7 +10,7 @@ import kotlin.time.Instant
 @JvmInline
 value class StringId internal constructor(internal val index: Int)
 
-/** One of the app's strings with a form for one and one for more ([Plurals]). */
+/** One of the app's strings with forms for counts ([Plurals]). */
 @JvmInline
 value class PluralId internal constructor(internal val index: Int)
 
@@ -38,6 +38,9 @@ class Texts internal constructor(
     private val clock24: Boolean,
 ) {
     private val region = locale.region()
+
+    /** BCP 47 tag of the words on screen, without regional formatting preferences. */
+    val languageTag: String get() = if (locale.language == "zh") "zh-Hans" else locale.language
 
     operator fun get(id: StringId): String = words.strings[id.index]
 
@@ -74,7 +77,9 @@ class Texts internal constructor(
      */
     fun clock(epochMs: Long, zone: TimeZone = TimeZone.currentSystemDefault()): String {
         val time = timeAt(epochMs, zone)
-        return if (clock24) figures(time) else fontSafe(figures(time) + "\u00A0" + region.dayPeriod(time.hour))
+        if (clock24) return figures(time)
+        val period = region.dayPeriod(time.hour)
+        return fontSafe(if (locale.language == "zh") period + figures(time) else figures(time) + "\u00A0" + period)
     }
 
     /** The figures of the time of day alone, for the large rest clock: "21:47", or "9:47" in 12 hours. */
@@ -111,9 +116,9 @@ class Texts internal constructor(
          * (British English keeps its dates); English when none is.
          */
         fun formatLocale(wanted: List<Locale>, system: List<Locale>): Locale {
-            val language = wanted.firstOrNull { it.language in WORDS }?.language ?: "en"
-            val fromSystem = system.firstOrNull { it.language == language && it.country.isNotEmpty() }
-            return fromSystem ?: wanted.firstOrNull { it.language == language } ?: Locale(language)
+            val language = wanted.firstNotNullOfOrNull { it.uiLanguage?.takeIf(WORDS::containsKey) } ?: "en"
+            val fromSystem = system.firstOrNull { it.uiLanguage == language && it.country.isNotEmpty() }
+            return fromSystem ?: wanted.firstOrNull { it.uiLanguage == language } ?: Locale(language)
         }
 
         /** Whether [locale]'s region tells the time in 24 hours, where the system says nothing. */

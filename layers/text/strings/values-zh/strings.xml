@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Values used on many lines -->
+    <string name="on">开启</string>
+    <string name="off">关闭</string>
+    <string name="set_up">设置</string>
+    <string name="connected">已连接</string>
+    <string name="connecting">正在连接…</string>
+
+    <!-- Settings menu: heading, hint, sections -->
+    <string name="menu_heading">设置</string>
+    <string name="menu_hint">确定键更改 · 返回键回到全部设置</string>
+    <string name="menu_hint_groups">确定键打开 · 返回键关闭</string>
+    <string name="menu_hint_notes">确定键安装 · 返回键回到设置</string>
+    <string name="section_picture">画面</string>
+    <string name="section_info">信息</string>
+    <string name="section_lights">灯光</string>
+    <string name="section_remote">遥控器</string>
+    <string name="section_timer">定时</string>
+    <string name="section_system">系统</string>
+    <string name="about_section_picture">设置视图、播放队列、明暗外观、色彩和动态效果。</string>
+    <string name="about_section_info">设置封面旁的时钟、进度条、下一首、歌词、艺人简介和通知。</string>
+    <string name="about_section_lights">让房间灯光随封面色彩变化。</string>
+    <string name="about_section_remote">设置遥控器按键的功能。</string>
+    <string name="about_section_timer">设置睡眠定时，以及何时关闭屏幕和退出 Klangbild。</string>
+    <string name="about_section_system">设置 Home Assistant、Music Assistant、音箱、本机播放、语言和更新。</string>
+
+    <!-- Settings menu: lines -->
+    <string name="entry_queue">播放队列</string>
+    <string name="entry_view">视图</string>
+    <string name="entry_appearance">外观</string>
+    <string name="entry_clock">时钟</string>
+    <string name="entry_progress">进度条</string>
+    <string name="entry_next">下一首</string>
+    <string name="entry_track_number">队列序号</string>
+    <string name="entry_album">专辑和年份</string>
+    <string name="entry_group">音箱组</string>
+    <string name="entry_volume">音量</string>
+    <string name="entry_values">数值</string>
+    <string name="entry_notifications">通知</string>
+    <string name="entry_lyrics">歌词</string>
+    <string name="entry_lyrics_delay">音箱组歌词同步</string>
+    <string name="entry_artist_info">艺人简介</string>
+    <string name="entry_background">背景</string>
+    <string name="entry_intensity">强度</string>
+    <string name="entry_motion">动态效果</string>
+    <string name="entry_brightness">亮度</string>
+    <string name="entry_off_lights">已关闭的灯</string>
+    <string name="entry_remote">控制播放</string>
+    <string name="entry_up_down">方向键上、下</string>
+    <string name="entry_spoken">有声书和播客</string>
+    <string name="entry_sleep_timer">睡眠定时</string>
+    <string name="entry_sleep_after">自动关闭等待时间</string>
+    <string name="entry_sleep_action">自动关闭时</string>
+    <string name="entry_screen_off">熄屏</string>
+    <string name="entry_language">语言</string>
+    <string name="entry_speaker">音箱</string>
+    <string name="entry_other_rooms">其他房间的音乐</string>
+    <string name="entry_update">更新</string>
+    <string name="entry_update_check">检查更新</string>
+    <string name="entry_phone_setup">用手机设置</string>
+    <string name="phone_setup_qr">二维码</string>
+    <string name="update_notice">有新版本</string>
+    <string name="update_current">已是最新版本</string>
+    <string name="update_checking">正在检查</string>
+    <string name="update_unknown">尚未检查</string>
+    <string name="update_version">版本 %1$s</string>
+    <string name="update_downloading">正在下载</string>
+    <string name="update_failed">更新失败</string>
+    <string name="entry_play_here">在此电视播放</string>
+
+    <!-- Settings menu: values -->
+    <string name="queue_list">列表</string>
+    <string name="view_flow">封面流</string>
+    <string name="view_normal">标准</string>
+    <string name="view_edge">贴边</string>
+    <string name="appearance_auto">自动</string>
+    <string name="appearance_light">浅色</string>
+    <string name="appearance_dark">深色</string>
+    <string name="volume_on_change">音量变化时</string>
+    <string name="volume_always">始终显示</string>
+    <string name="track_number_top">顶部</string>
+    <string name="track_number_bottom">底部</string>
+    <string name="play_here_open">应用打开时</string>
+    <string name="play_here_always">始终可用</string>
+    <string name="background_plain">素色</string>
+    <string name="background_cover">封面配色</string>
+    <string name="intensity_strong">高</string>
+    <string name="intensity_normal">标准</string>
+    <string name="intensity_low">低</string>
+    <string name="motion_slow">慢</string>
+    <string name="motion_medium">中等</string>
+    <string name="motion_fast">快</string>
+    <string name="off_lights_turn_on">开灯</string>
+    <string name="off_lights_leave">保持关闭</string>
+    <string name="up_down_settings">设置</string>
+    <string name="up_down_volume">音量</string>
+    <string name="spoken_jump">快退或快进</string>
+    <string name="spoken_change">切换曲目</string>
+    <string name="sleep_chapter_end">本章结束时</string>
+    <string name="sleep_episode_end">本集结束时</string>
+    <string name="sleep_book_end">本书结束时</string>
+    <string name="sleep_track_end">本曲结束时</string>
+    <string name="sleep_action_close">退出应用</string>
+    <string name="sleep_action_release">屏幕保护程序</string>
+    <string name="screen_off_never">从不</string>
+    <string name="screen_off_nobody">房间无人时</string>
+    <string name="lyrics_delay_later">延后 %1$s 秒</string>
+    <string name="link_rejected">访问被拒绝</string>
+    <string name="ma_not_set_up">未设置</string>
+    <string name="needs_music_assistant">需要 Music Assistant</string>
+    <string name="ma_rejected">令牌被拒绝</string>
+    <string name="ma_unreachable">无法连接</string>
+    <string name="language_system">系统语言</string>
+    <plurals name="minutes">
+        <item quantity="other">%s分钟</item>
+    </plurals>
+    <plurals name="hours">
+        <item quantity="other">%s小时</item>
+    </plurals>
+
+    <!-- Settings menu: what each line does -->
+    <string name="about_queue_off">封面旁不显示后续曲目的列表。</string>
+    <string name="about_queue_list">在封面旁列出后续曲目。</string>
+    <string name="about_queue_list_set_up">需要 Music Assistant 才能在封面旁列出后续曲目。未设置时，最后一行只显示下一首。</string>
+    <string name="about_queue_in_flow">封面流用封面展示后续曲目。其他视图使用列表。</string>
+    <string name="about_view_flow">当前封面居中，已播封面在左，待播封面在右。切换专辑时封面会翻转。只有一张封面时，会在标题旁放大显示。</string>
+    <string name="about_view_normal">封面四周留白，标题显示在一旁。</string>
+    <string name="about_view_edge">封面紧贴屏幕左边缘，占满屏幕高度，标题显示在一旁。</string>
+    <string name="about_appearance_auto">根据 Home Assistant 中的太阳位置，白天用浅色，日落到日出用深色。</string>
+    <string name="about_appearance_light">始终使用浅色背景和深色文字。</string>
+    <string name="about_appearance_dark">始终使用深色背景和浅色文字。</string>
+    <string name="about_clock">在第一行显示时间。</string>
+    <string name="about_progress">显示已播放时间和总时长。关闭后，按键时仍会短暂显示进度条。</string>
+    <string name="about_next">最后一行显示队列中的下一首。</string>
+    <string name="about_track_number_off">不显示当前曲目在队列中的位置。按右键可在顶部或底部显示，例如第 3 首／共 45 首。</string>
+    <string name="about_track_number_top">第一行显示当前曲目在队列中的位置，例如第 3 首／共 45 首。</string>
+    <string name="about_track_number_bottom">最后一行开头显示当前曲目在队列中的位置，例如第 3 首／共 45 首。显示队列列表时，序号改在第一行显示。</string>
+    <string name="about_track_number_needs">仅支持 Music Assistant 音箱。电台、有声书和播客不显示序号。</string>
+    <string name="about_album">在艺人名下方显示专辑名和发行年份。</string>
+    <string name="about_group">多台音箱同步播放时，时间后显示“客厅 + 5”或“所有音箱”。</string>
+    <string name="about_volume_on_change">调整音量时，时钟旁会短暂显示音量。</string>
+    <string name="about_volume_always">音量一直显示在时钟旁。</string>
+    <string name="about_volume_off">不显示音量。</string>
+    <string name="about_values_set_up">可在时间旁显示 Home Assistant 的数值，如室外温度。按确定键显示二维码，再用手机选择。</string>
+    <string name="about_values_on">在时间旁显示已选的 Home Assistant 数值。要更改，请选择“用手机设置”。</string>
+    <string name="about_values_off">不显示 Home Assistant 数值。按右键可在时间旁显示。</string>
+    <string name="about_notifications_off">可以在时间旁显示 Home Assistant 的通知。开启后，这台电视会像手机一样成为可接收通知的设备。</string>
+    <string name="about_notifications_off_listed">这台电视不显示通知，但仍列在 Home Assistant 的设备中，可以在那里删除。</string>
+    <string name="about_notifications_on">Home Assistant 的通知会在时间旁短暂显示。电视在 Home Assistant 中有自己的设备名称，可像手机一样接收通知。</string>
+    <string name="about_notifications_failed">Home Assistant 未允许这台电视注册通知。Klangbild 会在下次连接时重试。</string>
+    <string name="about_lyrics_on">歌词显示在封面旁，正在演唱的一行居中。</string>
+    <string name="about_lyrics_off">在封面旁显示标题、艺人和专辑。按右键可显示 Music Assistant 提供的歌词。</string>
+    <string name="about_lyrics_set_up">歌词由 Music Assistant 提供。按确定键显示二维码，再用手机设置。</string>
+    <string name="about_artist_info_on">封面旁逐页显示简短的艺人简介。开启歌词时，优先显示歌词。</string>
+    <string name="about_artist_info_off">在封面旁显示标题、艺人和专辑。按右键可显示 Music Assistant 提供的艺人简介。</string>
+    <string name="about_artist_info_set_up">简介由 Music Assistant 提供。按确定键显示二维码，再用手机设置。</string>
+    <string name="about_lyrics_delay_off">多台音箱同步播放时，部分音箱出声较晚，歌词可能提前高亮。按右键可按音箱应用里设定的组延迟推迟高亮。</string>
+    <string name="about_lyrics_delay_on">多台音箱同步播放时，每行歌词延后 %1$s 秒高亮。单台播放时不受影响。</string>
+    <string name="about_background_cover">用封面色彩铺满屏幕，形成柔和渐变。进度条也使用封面的色调。</string>
+    <string name="about_background_plain">背景简洁。深色背景带有封面的微光，浅色背景带有封面的淡影。</string>
+    <string name="about_intensity_cover">设置背景呈现封面色彩的强弱。</string>
+    <string name="about_intensity_cover_strong">高：色彩浓郁。</string>
+    <string name="about_intensity_cover_normal">标准是 Klangbild 的默认效果。</string>
+    <string name="about_intensity_cover_low">低：色彩淡雅。</string>
+    <string name="about_intensity_cover_off_light">关闭：几乎没有颜色。</string>
+    <string name="about_intensity_cover_off_dark">关闭：黑底上只显示封面。</string>
+    <string name="about_intensity_light">设置浅色背景带有多少封面色彩。</string>
+    <string name="about_intensity_light_strong">高：色调明显。</string>
+    <string name="about_intensity_light_normal">标准是 Klangbild 的默认效果。</string>
+    <string name="about_intensity_light_low">低：略带色调。</string>
+    <string name="about_intensity_light_off">关闭：不带色调。</string>
+    <string name="about_intensity_dark">设置封面周围背景的光晕亮度。</string>
+    <string name="about_intensity_dark_strong">高：适合明亮的房间。</string>
+    <string name="about_intensity_dark_normal">标准是 Klangbild 的默认效果。</string>
+    <string name="about_intensity_dark_low">低：适合夜间。</string>
+    <string name="about_intensity_dark_off">关闭：只显示封面，没有光晕。</string>
+    <string name="about_motion_both">设置背景和灯光的色彩流动速度。</string>
+    <string name="about_motion_lights">设置灯光的色彩流动速度。屏幕仅在使用封面配色时有此效果。</string>
+    <string name="about_motion_screen">设置背景中封面色彩的流动速度。</string>
+    <string name="about_motion_off">关闭：色彩静止。</string>
+    <string name="about_motion_slow">慢：变化不易察觉。</string>
+    <string name="about_motion_medium">中等：变化明显但柔和。</string>
+    <string name="about_motion_fast">快：色彩明显流动。</string>
+    <string name="about_motion_playing">仅在播放音乐时生效。</string>
+    <string name="about_lights_set_up">灯光可随封面色彩变化。按确定键显示二维码，再用手机选择 Home Assistant 中的灯。</string>
+    <string name="about_lights_off">灯光保持原样。按右键启用灯光联动。</string>
+    <string name="about_lights_only_on">原本关闭的灯保持关闭。手动开灯后就会加入联动。</string>
+    <string name="about_lights_switch_on">原本关闭的灯会随音乐开启，播放结束后再关闭。</string>
+    <string name="about_lights_on">每盏灯呈现一种画面颜色，白天使用此亮度，傍晚和夜间自动调暗。音乐结束后恢复原样。</string>
+    <string name="about_remote_on">按确定键暂停或继续播放，按左右键切歌，长按左右键快退或快进。</string>
+    <string name="about_remote_off">遥控器不控制播放，但长按确定键仍可打开此菜单。</string>
+    <string name="about_up_down_volume">上下键调节音箱音量，此时无法使用快捷设置。</string>
+    <string name="about_up_down_settings">按上键打开设置。按下键打开底部的快捷设置，再按一次下键关闭。</string>
+    <string name="about_spoken_jump">播放有声书或播客时，按左键回退 15 秒，按右键前进 30 秒。长按左右键可跳到上一章或下一章。</string>
+    <string name="about_spoken_change">播放有声书和播客时，左右键也用来切换曲目。</string>
+    <string name="about_sleep_timer_off">一段时间后或章节结束时暂停播放。Klangbild 必须保持运行。</string>
+    <string name="about_sleep_timer_at">将在 %s 暂停播放。</string>
+    <string name="about_sleep_timer_end">将在%s时暂停播放。</string>
+    <string name="about_sleep_timer_end_chapter">本章结束</string>
+    <string name="about_sleep_timer_end_episode">本集结束</string>
+    <string name="about_sleep_timer_end_book">本书结束</string>
+    <string name="about_sleep_timer_end_track">本曲结束</string>
+    <string name="about_sleep_after">没有音乐播放时，Klangbild 会在这段时间后自动关闭。</string>
+    <string name="about_sleep_after_nobody">没有音乐播放或房间无人时，Klangbild 会在这段时间后自动关闭。</string>
+    <string name="about_sleep_action_close">Klangbild 退出并返回主屏幕。</string>
+    <string name="about_sleep_action_release">由电视接管，进入屏幕保护或待机状态。</string>
+    <string name="about_screen_off_set_up">搭配 Home Assistant 的人体存在传感器，房间无人时可熄屏。按确定键显示二维码，再用手机选择传感器。</string>
+    <string name="about_screen_off_on">所有人离开房间一分钟后，屏幕熄灭，音乐继续播放。有人进来或按键时，屏幕会重新点亮。</string>
+    <string name="about_screen_off_off">即使房间无人，屏幕也保持点亮。</string>
+    <string name="about_connection_set_up">按确定键显示二维码，再用手机登录 Home Assistant 并选择音箱。</string>
+    <string name="about_connection">按确定键显示二维码，再用手机更改地址、登录方式或音箱。</string>
+    <string name="about_ma_set_up">可选。连接 Music Assistant 后，可以列出后续曲目、在封面流中查看完整队列，以及查看有声书章节。按确定键显示设置二维码。</string>
+    <string name="about_ma">列表显示后续曲目，封面流展示完整队列。按确定键显示二维码，再用手机修改地址和令牌。</string>
+    <string name="about_language">设定电视界面和手机设置页的语言。“系统语言”跟随电视系统。</string>
+    <string name="about_update_current">Klangbild %1$s 已是最新版本。按确定键再次向 GitHub 查询。</string>
+    <string name="about_update_unknown">尚未检查是否有新版本。按确定键向 GitHub 查询。</string>
+    <string name="about_update_available">Klangbild %1$s 已发布。按确定键查看更新内容。</string>
+    <string name="about_update_install">按确定键下载，电视会在安装前询问。</string>
+    <string name="notes_heading">Klangbild %1$s</string>
+    <string name="about_update_check_on">Klangbild 启动时向 GitHub 查询是否有新版本，每天最多一次。</string>
+    <string name="about_update_check_off">Klangbild 不会自动检查更新。仍可在“更新”处按确定键向 GitHub 查询。</string>
+    <string name="about_update_downloading">正在下载新版本。下载完成后，电视会询问是否安装。</string>
+    <string name="about_update_failed">无法下载新版本。按确定键重试。</string>
+    <string name="about_update_own">此 Klangbild 由源码自行构建，不会检查更新。</string>
+    <string name="about_speaker">Klangbild 显示并通过遥控器控制所选音箱的播放。可用手机选择音箱，也可选这台电视直接播放。</string>
+    <string name="about_speaker_this_tv">Klangbild 显示的是这台电视的播放内容。要改用其他音箱，请按确定键显示二维码，再用手机选择。</string>
+    <string name="about_phone_setup">用手机选择音箱、其他房间、灯光、传感器、按钮和数值。按确定键显示二维码。</string>
+    <string name="about_other_rooms_set_up">当前房间的音箱未播放时，Klangbild 可以显示其他房间正在播放的音乐。按确定键显示二维码，再用手机选择房间。</string>
+    <string name="about_other_rooms_on">当前房间的音箱未播放时，Klangbild 显示已选房间的音乐，并在时间旁标明房间名称。当前房间始终优先。</string>
+    <string name="about_other_rooms_off">Klangbild 只显示当前房间音箱的播放内容。按右键重新显示已选房间的音乐。</string>
+    <string name="about_play_here_set_up">连接 Music Assistant 后，这台电视可以和其他音箱同步播放。按确定键显示二维码，再用手机设置。</string>
+    <string name="about_play_here_off">Music Assistant 也能让这台电视和其他音箱同步播放。开启后，这台电视会以自己的名称出现在音箱列表中。</string>
+    <string name="about_play_here_open">仅在 Klangbild 打开时，这台电视才会作为 Music Assistant 的音箱。退出后，音乐不会打断其他应用。</string>
+    <string name="about_play_here_always">这台电视是 Music Assistant 的音箱，退出 Klangbild 后也能继续播放。本机开始播放时，Klangbild 会显示播放内容。</string>
+    <string name="about_play_here_followed">这台电视是 Klangbild 当前显示的音箱，所以仍会在此播放。要关闭，请先用手机选择其他音箱。</string>
+    <string name="about_play_here_followed_back">这台电视是 Klangbild 当前显示的音箱，所以仍会在此播放。关闭后，Klangbild 会重新显示用手机选定的音箱。</string>
+    <string name="about_play_here_unreachable">Music Assistant 的 8927 端口暂时无响应，这台电视还不能播放。Klangbild 会继续重试。</string>
+    <string name="about_play_here_too_old">要在此电视播放，Music Assistant 必须为 2.10.7 或更高版本。</string>
+    <string name="about_play_here_too_new">Music Assistant 的版本比当前 Klangbild 支持的版本更新。更新 Klangbild 后即可在此电视播放。</string>
+    <string name="about_play_here_refused">Music Assistant 拒绝了这台电视。可使用手机设置页上的配对码，在 Music Assistant 中完成配对。</string>
+    <string name="about_play_here_no_key">电视暂时无法打开用于连接 Music Assistant 的密钥，还不能播放。Klangbild 会继续重试。</string>
+
+    <!-- Quick settings -->
+    <string name="quick_queue">播放队列</string>
+    <string name="quick_view">视图</string>
+    <string name="quick_lyrics">歌词</string>
+    <string name="quick_artist_info">艺人简介</string>
+    <string name="quick_favorite">收藏</string>
+    <string name="quick_lights">灯光</string>
+    <string name="quick_shuffle">随机播放</string>
+    <string name="quick_party">派对码</string>
+    <string name="quick_settings">设置</string>
+    <string name="quick_open">打开</string>
+    <string name="quick_screen">屏幕</string>
+    <string name="quick_turn_off">关闭</string>
+    <string name="favorite_add">添加</string>
+    <string name="favorite_adding">正在添加…</string>
+    <string name="favorite_added">已添加</string>
+
+    <!-- The quick settings' own buttons (set up on the phone): what OK does, and how it went -->
+    <string name="action_run">运行</string>
+    <string name="action_activate">激活</string>
+    <string name="action_press">按下</string>
+    <string name="action_done">已完成</string>
+    <string name="action_failed">失败</string>
+
+    <!-- Status line and stage -->
+    <string name="status_paused">已暂停</string>
+    <string name="status_muted">已静音</string>
+    <string name="status_volume">音量 %s</string>
+    <string name="status_pause_at">将于 %s 暂停</string>
+    <string name="status_speed">倍速 %s×</string>
+    <string name="group_everywhere">所有音箱</string>
+    <plurals name="group_speakers">
+        <item quantity="other">%s台音箱</item>
+    </plurals>
+
+    <!-- Numbers up to twelve in words, capitalized for the start of a label: "Three speakers" -->
+    <string-array name="count_words">
+        <item>零</item>
+        <item>一</item>
+        <item>两</item>
+        <item>三</item>
+        <item>四</item>
+        <item>五</item>
+        <item>六</item>
+        <item>七</item>
+        <item>八</item>
+        <item>九</item>
+        <item>十</item>
+        <item>十一</item>
+        <item>十二</item>
+    </string-array>
+    <string name="stage_link_down">正在重新连接…</string>
+    <string name="stage_next">下一首</string>
+    <string name="stage_place">第 %1$s 项／共 %2$s 项</string>
+    <string name="hint_down_key">方向键下</string>
+    <string name="hint_down">打开快捷设置</string>
+    <string name="chapter_number">第 %d 章</string>
+    <string name="artists_others">等</string>
+
+    <!-- Rest screen -->
+    <string name="rest_connecting">正在连接…</string>
+    <string name="rest_offline">无法连接到 Home Assistant。</string>
+    <string name="rest_speaker">音箱</string>
+    <string name="rest_unavailable">暂不可用。</string>
+    <string name="rest_entity_missing">Home Assistant 中找不到“%s”。\n长按确定键进行设置。</string>
+    <string name="rest_this_speaker">此音箱</string>
+
+    <!-- Setup on the TV -->
+    <string name="setup_first_run">用手机设置</string>
+    <string name="setup_rejected">Home Assistant 拒绝了访问。</string>
+    <string name="setup_change">用手机设置</string>
+    <string name="setup_text">用手机相机扫码，在打开的页面登录 Home Assistant 并选择音箱。</string>
+    <string name="setup_text_rejected">扫描二维码，在打开的页面重新登录 Home Assistant。</string>
+    <string name="setup_text_requested">用手机相机扫码。在打开的页面修改连接或音箱，并选择其他房间、灯光、传感器、按钮和数值。</string>
+    <string name="setup_back">返回键关闭</string>
+    <string name="setup_code">设置码</string>
+    <string name="setup_in_browser">或在浏览器中打开：</string>
+    <string name="setup_no_network">未连接网络</string>
+
+    <!-- This TV as a speaker: the notification its service always has -->
+    <string name="speaker_channel">此电视上的音乐</string>
+    <string name="speaker_notification">Music Assistant 可在此电视播放。</string>
+
+    <!-- Frame statistics (debug overlay): a readout with units, not a sentence that needs plurals -->
+    <string name="debug_frames" tools:ignore="PluralsCandidate">%1$d 帧/秒 · 最慢 %2$s ms · 超时 %3$d 帧</string>
+    <string name="debug_frames_gpu" tools:ignore="PluralsCandidate">%1$d 帧/秒 · 最慢 %2$s ms，GPU %3$s ms · 超时 %4$d 帧</string>
+
+    <!-- The sound feed in the debug overlay: how exactly its times are known -->
+    <string name="debug_sound_exact">精确计时</string>
+    <string name="debug_sound_close">近似计时</string>
+    <string name="debug_sound_none">无音频</string>
+
+    <!-- The setup page on the phone -->
+    <string name="page_title">设置 Klangbild</string>
+    <string name="page_subtitle">电视设置</string>
+    <string name="page_code_heading">设置码</string>
+    <string name="page_code_label">电视上的 6 位设置码</string>
+    <string name="page_ha_heading">1 · Home Assistant</string>
+    <string name="page_address">地址</string>
+    <string name="page_sign_in">使用 Home Assistant 登录</string>
+    <string name="page_sign_in_hint">将打开 Home Assistant 的登录页面。登录后会返回这里。</string>
+    <string name="page_token_toggle">改用长期访问令牌</string>
+    <string name="page_token_label">长期访问令牌</string>
+    <string name="page_token_hint">在 Home Assistant 中依次选择：个人资料 → 安全 → 长期访问令牌 → 创建令牌。</string>
+    <string name="page_find">查找音箱</string>
+    <string name="page_speaker_heading">2 · 音箱</string>
+    <string name="page_speakers_twice">同一台音箱可能会列出两次。请选择标有 Music Assistant 的那一项，只有它能提供播放队列和歌词。</string>
+    <string name="page_speakers_empty">连接 Home Assistant 后，音箱会显示在这里。</string>
+    <string name="page_entity_label">或直接输入实体 ID</string>
+    <string name="page_entity_placeholder">media_player.living_room</string>
+    <string name="page_no_speakers">未找到媒体播放器。</string>
+    <string name="page_other_rooms">其他房间的音乐（可选）</string>
+    <string name="page_other_rooms_hint">上面选定的音箱未播放时，电视会显示此处勾选的音箱正在播放的音乐，并在时间旁显示房间名称。</string>
+    <string name="page_general_heading">3 · 常规</string>
+    <string name="page_sleep_before">连续静默</string>
+    <string name="page_sleep_after">分钟后：</string>
+    <string name="page_release">启动电视的屏幕保护程序</string>
+    <string name="page_close">退出应用</string>
+    <string name="page_clock">显示时钟</string>
+    <string name="page_remote">用遥控器控制播放（确定键：暂停；◀ ▶：切换曲目）</string>
+    <string name="page_presence_heading">无人时熄屏（可选）</string>
+    <string name="page_presence_hint">请选择电视所在房间的人体存在传感器。所有人离开一分钟后，屏幕熄灭，音乐继续播放。</string>
+    <string name="page_presence_empty">连接 Home Assistant 后，传感器会显示在这里。</string>
+    <string name="page_no_sensors">未找到传感器。</string>
+    <string name="page_sensor">传感器</string>
+    <string name="page_sensor_add">添加传感器</string>
+    <string name="page_ma_heading">4 · Music Assistant（可选）</string>
+    <string name="page_ma_hint">连接 Music Assistant 后，列表显示后续曲目，封面流展示整个队列，包括已播放和待播放的曲目。</string>
+    <string name="page_ma_token_placeholder">来自 Music Assistant</string>
+    <string name="page_ma_token_hint">在 Music Assistant 的“设置 → 个人资料”中创建长期访问令牌。不使用时可留空。</string>
+    <string name="page_tv_speaker">在此电视上播放 Music Assistant 的音乐</string>
+    <string name="page_tv_speaker_hint">Klangbild 打开时，这台电视将以自己的名称出现在 Music Assistant 的音箱列表中，并与其他音箱同步播放。也可在电视端的“在此电视播放”设置中允许退出后继续播放。</string>
+    <string name="page_pair_toggle">配对码</string>
+    <string name="page_pair_hint">仅在 Music Assistant 要求配对这台电视时使用。请在 Music Assistant 中输入此码。</string>
+    <string name="page_this_tv">此电视</string>
+    <string name="page_this_tv_meta">Music Assistant 在此电视播放的内容</string>
+    <string name="page_lights_heading">5 · 灯光（可选）</string>
+    <string name="page_lights_hint">灯光随封面色彩变化。Klangbild 会保存灯光原先的状态，在音乐结束后恢复。</string>
+    <string name="page_lights_empty">连接 Home Assistant 后，灯光会显示在这里。</string>
+    <string name="page_no_lights">未找到灯光设备。</string>
+    <string name="page_light_left">左侧</string>
+    <string name="page_light_center">中间</string>
+    <string name="page_light_right">右侧</string>
+    <string name="page_none">无</string>
+    <string name="page_actions_heading">6 · 按钮（可选）</string>
+    <string name="page_actions_hint">用遥控器下键打开快捷设置，即可使用自定义按钮。按钮可以运行脚本或自动化、激活场景、触发按钮或切换开关。</string>
+    <string name="page_actions_empty">连接 Home Assistant 后，脚本和场景会显示在这里。</string>
+    <string name="page_no_actions">未找到脚本、场景、按钮或开关。</string>
+    <string name="page_action_name">名称</string>
+    <string name="page_action_what">执行的操作</string>
+    <string name="page_action_add">添加按钮</string>
+    <string name="page_action_remove">移除</string>
+    <string name="page_search">按名称搜索</string>
+    <string name="page_search_none">未找到结果。</string>
+    <string name="page_search_more">请再输入几个字以缩小范围。</string>
+    <string name="page_variables">变量</string>
+    <string name="page_variables_hint">脚本会通过变量 player 获取所选音箱。其他变量每行填一个，格式为 name: value。</string>
+    <string name="page_variables_example">name: value</string>
+    <string name="page_more_variables">更多变量</string>
+    <string name="page_show">显示</string>
+    <string name="page_show_always">始终</string>
+    <string name="page_show_when">仅在以下条件满足时</string>
+    <string name="page_entity">实体</string>
+    <string name="page_state">状态</string>
+    <string name="page_test_is">等于</string>
+    <string name="page_test_is_not">不等于</string>
+    <string name="page_test_above">大于</string>
+    <string name="page_test_below">小于</string>
+    <string name="page_condition_hint">如果属性值是列表，就比较列表的项目数。例如，group_members 大于 1 表示该音箱正在组内播放。</string>
+    <string name="page_condition_number">选择“大于”或“小于”时，必须输入数字。</string>
+    <string name="page_now">当前：%s</string>
+    <string name="page_values_heading">7 · 数值（可选）</string>
+    <string name="page_values_hint">在时间旁显示 Home Assistant 的数值，例如室外温度。每项可显示一个实体的状态或属性。</string>
+    <string name="page_values_empty">连接 Home Assistant 后，实体会显示在这里。</string>
+    <string name="page_no_entities">未找到实体。</string>
+    <string name="page_value_name">名称（可选）</string>
+    <string name="page_value_what">显示内容</string>
+    <string name="page_value_add">添加数值</string>
+    <string name="page_save">保存</string>
+    <string name="page_connecting">正在连接 Home Assistant…</string>
+    <string name="page_failed">操作未成功。</string>
+    <string name="page_connected">已连接。请选择音箱。</string>
+    <string name="page_tv_unreachable">无法连接到电视。</string>
+    <string name="page_saved">已保存。以后如需修改，请在电视设置中选择“用手机设置”。</string>
+    <string name="page_token_kept">已保存的令牌会保留，仅在需要更换时粘贴新令牌</string>
+    <string name="page_signing_in">正在打开 Home Assistant 的登录页面…</string>
+    <string name="page_signed_in">已登录 Home Assistant。</string>
+    <string name="page_signin_failed">登录失败，请重试。</string>
+    <string name="page_with_token">已使用长期访问令牌连接。</string>
+
+    <!-- The setup page's answers -->
+    <string name="setup_error_request">请求无效。</string>
+    <string name="setup_error_code">设置码错误，请输入电视上的设置码。</string>
+    <string name="setup_error_not_allowed">不允许此操作。</string>
+    <string name="setup_error_not_found">未找到。</string>
+    <string name="setup_error_internal">内部错误。</string>
+    <string name="setup_error_address">请输入 Home Assistant 的地址，例如 http://192.168.1.10:8123。</string>
+    <string name="setup_error_credentials">请登录 Home Assistant，或粘贴长期访问令牌。</string>
+    <string name="setup_error_ma_address">Music Assistant 的地址无效。</string>
+    <string name="setup_error_ma_token">请粘贴 Music Assistant 的访问令牌，或清空地址。</string>
+    <string name="setup_error_ma_rejected">Music Assistant 拒绝了访问令牌。</string>
+    <string name="setup_error_ma_unreachable">Music Assistant 在此地址无响应。请检查地址，或清空地址以跳过此项。</string>
+    <string name="setup_error_this_tv">只有连接 Music Assistant 后，才能用这台电视作为音箱。</string>
+    <string name="setup_error_speaker">请选择音箱。</string>
+    <string name="setup_error_other_rooms">请只勾选音箱。</string>
+    <string name="setup_error_presence">请只选择状态为开或关的传感器。</string>
+    <string name="setup_error_sleep">时间必须在 1 到 720 分钟之间。</string>
+    <string name="setup_error_lights">请只选择灯。</string>
+    <string name="setup_error_actions">每个自定义按钮都需要选择脚本、场景、自动化、按钮或开关。若设置显示条件，还需填写条件值。</string>
+    <string name="setup_error_values">每个数值都需要选择实体。</string>
+    <string name="setup_saved">已保存。电视正在连接 Home Assistant。以后如需修改，请在电视设置中选择“用手机设置”。</string>
+    <string name="discover_rejected">Home Assistant 拒绝了访问。</string>
+    <string name="discover_unexpected">Home Assistant 返回了异常响应（HTTP %d）。</string>
+    <string name="discover_cleartext">未加密的 http:// 仅限家庭网络使用。请使用 https://。</string>
+    <string name="discover_unreachable">无法通过 %s 连接到 Home Assistant。</string>
+    <string name="discover_invalid_address">地址无效。</string>
+    <string name="discover_garbled">无法读取 Home Assistant 的响应。</string>
+
+    <!-- Entity states on the setup page -->
+    <string name="entity_state_playing">播放中</string>
+    <string name="entity_state_paused">已暂停</string>
+    <string name="entity_state_idle">就绪</string>
+    <string name="entity_state_off">关闭</string>
+    <string name="entity_state_on">开启</string>
+    <string name="entity_state_unavailable">不可用</string>
+    <string name="entity_state_buffering">加载中</string>
+    <string name="entity_state_standby">待机</string>
+    <string name="entity_state_unknown">未知</string>
+</resources>

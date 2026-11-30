@@ -23,7 +23,7 @@ nearly finished. The second is a calm music visualizer.
 
 ## Writing
 
-This covers everything people read: the UI in both languages, the phone's setup page, the README,
+This covers everything people read: the UI in all languages, the phone's setup page, the README,
 release notes, commits, pull requests, issues, discussions and code comments.
 
 - Write plain, standard English, the way a native speaker would write it on GitHub. Use US
@@ -44,7 +44,7 @@ release notes, commits, pull requests, issues, discussions and code comments.
   publicly whether something was tried on a real TV.
 - Don't mention brands of lights, speakers, media players or TV devices anywhere. Data used to
   recognize them, like the words in `SpeakerLabel`, is fine.
-- The UI is in English, with German in `values-de`. No English sentence in the UI is longer than
+- The UI is in English, with German in `values-de` and Simplified Chinese in `values-zh`. No English sentence in the UI is longer than
   its German translation (`LanguageTest`). Menu labels use the words people know from TVs and
   phones, and their values are plain words. Name a setting by what the viewer sees or does, never
   by how it works ("Screen off: When no one’s here"), and make sure it reads naturally in German

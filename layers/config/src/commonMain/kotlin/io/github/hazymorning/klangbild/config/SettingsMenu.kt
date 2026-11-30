@@ -648,6 +648,7 @@ object SettingsMenu {
             AppLanguage.SYSTEM -> Strings.languageSystem
             AppLanguage.ENGLISH -> Strings.languageEnglish
             AppLanguage.GERMAN -> Strings.languageGerman
+            AppLanguage.SIMPLIFIED_CHINESE -> Strings.languageSimplifiedChinese
         },
     ]
 
@@ -661,7 +662,7 @@ object SettingsMenu {
     private val APPEARANCE_ORDER = listOf(AppearanceMode.DARK, AppearanceMode.AUTO, AppearanceMode.LIGHT)
     private val MOTION_ORDER = listOf(MotionLevel.OFF, MotionLevel.GENTLE, MotionLevel.MEDIUM, MotionLevel.LIVELY)
     private val BRIGHTNESS_ORDER = RoomLightBrightness.entries
-    val LANGUAGE_ORDER = listOf(AppLanguage.SYSTEM, AppLanguage.ENGLISH, AppLanguage.GERMAN)
+    val LANGUAGE_ORDER = AppLanguage.entries
 
     /** The next offered value from [minutes] (which may be any value set from outside). */
     fun nextSleep(minutes: Int, direction: Int, wrap: Boolean = false): Int {

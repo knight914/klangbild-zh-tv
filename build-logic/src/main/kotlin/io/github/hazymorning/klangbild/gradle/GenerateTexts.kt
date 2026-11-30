@@ -50,7 +50,9 @@ abstract class GenerateTexts : DefaultTask() {
         for ((name, forms) in english.plurals) forms.values.forEach { arguments(name, it) }
         for ((language, words) in languages) {
             val rules = PluralRules.forLocale(ULocale(language))
-            check(rules.keywords == setOf("one", "other") && rules.select(1.0) == "one" && rules.select(2.0) == "other") {
+            check(rules.keywords == setOf("other") ||
+                (rules.keywords == setOf("one", "other") && rules.select(1.0) == "one" && rules.select(2.0) == "other")
+            ) {
                 "$language counts differently from one and more; Texts.plural knows only that"
             }
             for (name in words.strings.keys + words.plurals.keys + words.arrays.keys) {
@@ -209,7 +211,8 @@ abstract class GenerateTexts : DefaultTask() {
         header()
         val locales = (languages.map { ULocale(it) } + ULocale.getAvailableLocales().filter {
             it.language in languages && it.country.isNotEmpty() && it.script.isEmpty() && it.variant.isEmpty()
-        }).distinct().sortedBy { it.toLanguageTag() }
+        } + if ("zh" in languages) listOf(ULocale("zh_CN"), ULocale("zh_SG")) else emptyList())
+            .distinct().sortedBy { it.toLanguageTag() }
         val names = LinkedHashMap<List<String>, String>()
         fun names(list: List<String>): String = names.getOrPut(list) { "NAMES_${names.size}" }
         val entries = locales.map { locale ->
@@ -219,7 +222,8 @@ abstract class GenerateTexts : DefaultTask() {
             check(percent.groupingSize == number.groupingSize && percent.secondaryGroupingSize == number.secondaryGroupingSize) { "$locale groups percentages differently" }
             check(number.negativeSuffix.isEmpty() && percent.positivePrefix.isEmpty()) { "$locale writes numbers in a way Texts doesn't know" }
             val pattern = DateTimePatternGenerator.getInstance(locale).getBestPattern(DATE_SKELETON)
-            check(pattern.replace(Regex("'[^']*'"), "").none { it.isLetter() && it !in "EMd" }) { "$locale writes dates as $pattern, which Texts can't" }
+            // ICU reserves ASCII letters for pattern fields; 月 and 日 are literals.
+            check(pattern.replace(Regex("'[^']*'"), "").none { (it in 'A'..'Z' || it in 'a'..'z') && it !in "EMd" }) { "$locale writes dates as $pattern, which Texts can't" }
             val dates = DateFormatSymbols.getInstance(locale)
             val months = names(dates.getMonths(DateFormatSymbols.FORMAT, DateFormatSymbols.WIDE).toList())
             // Monday first, as kotlinx-datetime counts the days of the week.

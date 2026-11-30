@@ -21,7 +21,7 @@ object SetupPage {
         // Words for the page's script, as one JSON object (escaped, so no text can end the script).
         val script = buildJsonObject { for ((key, id) in SCRIPT_TEXTS) put(key, JsonPrimitive(t[id])) }.toString().replace("</", "<\\/")
         var page = TEMPLATE
-            .replace("__LANG__", t.locale.language)
+            .replace("__LANG__", t.languageTag)
             .replace("__CODE__", escape(code))
             .replace("__CODE_HIDDEN__", if (code.isNotEmpty()) "hidden" else "")
             .replace("__MAX_ACTIONS__", QuickActions.MAX.toString())

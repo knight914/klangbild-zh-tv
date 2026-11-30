@@ -76,6 +76,7 @@ internal class Region(
                     continue
                 }
                 c == 'E' -> out.append(weekdays[date.dayOfWeek.ordinal])
+                c == 'M' && run <= 2 -> out.append(date.month.ordinal.plus(1).toString().padStart(run, '0'))
                 c == 'M' -> out.append(months[date.month.ordinal])
                 c == 'd' -> out.append(date.day.toString().padStart(run, '0'))
                 else -> repeat(run) { out.append(c) }

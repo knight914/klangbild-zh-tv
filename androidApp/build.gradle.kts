@@ -35,7 +35,7 @@ android {
     namespace = "io.github.hazymorning.klangbild"
 
     defaultConfig {
-        applicationId = "io.github.hazymorning.klangbild"
+        applicationId = "io.github.hazymorning.klangbild.zh"
         versionCode = autoVersionCode
         versionName = autoVersionName
         // No abiFilters on purpose: the app ships no native code of its own, and any

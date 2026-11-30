@@ -604,8 +604,22 @@ class SetupHandlerTest {
     }
 
     @Test
+    fun `the phone page and its responses also speak Simplified Chinese`() = runTest {
+        texts = TestTexts.simplifiedChinese
+        val r = get("/?code=123456")
+        val html = r.body.decodeToString()
+        assertThat(r.contentType).isEqualTo("text/html; charset=utf-8")
+        assertThat(html).contains("<html lang=\"zh-Hans\">")
+        assertThat(html).contains("长期访问令牌")
+        assertThat(html).contains("正在连接 Home Assistant…")
+        assertThat(html).contains("media_player.living_room")
+        val bad = post("/api/save", """{"code":"${handler.code}","url":"","entity":"x"}""")
+        assertThat(json(bad)["message"]!!.jsonPrimitive.content).contains("请输入 Home Assistant 的地址")
+    }
+
+    @Test
     fun `the page fills every placeholder, and its script uses every word it gets`() = runTest {
-        for (words in listOf(TestTexts.german, TestTexts.english())) {
+        for (words in listOf(TestTexts.german, TestTexts.english(), TestTexts.simplifiedChinese)) {
             texts = words
             val html = get("/").body.decodeToString()
             assertThat(Regex("""\{\{\w+}}|__[A-Z_]+__""").find(html)?.value).isNull()

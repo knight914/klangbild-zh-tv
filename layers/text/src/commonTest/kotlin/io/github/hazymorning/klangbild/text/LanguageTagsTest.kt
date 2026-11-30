@@ -34,6 +34,27 @@ class LanguageTagsTest {
     }
 
     @Test
+    fun `Simplified Chinese follows script and region and uses Chinese formats`() {
+        assertThat(AppLanguage.of("zh-Hans-CN")).isEqualTo(AppLanguage.SIMPLIFIED_CHINESE)
+        assertThat(AppLanguage.of("zh_CN")).isEqualTo(AppLanguage.SIMPLIFIED_CHINESE)
+        assertThat(AppLanguage.of("zh-SG")).isEqualTo(AppLanguage.SIMPLIFIED_CHINESE)
+        assertThat(AppLanguage.of("zh-Hant-CN")).isEqualTo(AppLanguage.SYSTEM)
+        assertThat(AppLanguage.of("zh-HK")).isEqualTo(AppLanguage.SYSTEM)
+        assertThat(AppLanguage.of("zh-TW")).isEqualTo(AppLanguage.SYSTEM)
+        val zh = Texts.of(AppLanguage.SYSTEM, tags("zh-Hant-TW,zh-Hans-CN,en"), false)
+        assertThat(zh.languageTag).isEqualTo("zh-Hans")
+        assertThat(zh.locale.toLanguageTag()).isEqualTo("zh-CN")
+        assertThat(zh[Strings.menuHeading]).isEqualTo("设置")
+        assertThat(zh.plural(Plurals.minutes, 1)).isEqualTo("一分钟")
+        assertThat(zh.plural(Plurals.groupSpeakers, 2)).isEqualTo("两台音箱")
+        val berlin = testZone("Europe/Berlin")
+        assertThat(zh.date(1_791_655_200_000L, berlin)).isEqualTo("10月10日星期六")
+        assertThat(zh.clock(1_791_483_667_000L, berlin)).isEqualTo("下午8:21")
+        assertThat(Texts.of(AppLanguage.SYSTEM, tags("zh-TW,de-AT"), true).languageTag).isEqualTo("de")
+        assertThat(Texts.of(AppLanguage.SIMPLIFIED_CHINESE, tags("en"), true).languageTag).isEqualTo("zh-Hans")
+    }
+
+    @Test
     fun `the time of day in 24 hours, or in 12 as the system is set`() {
         val at = 1_791_483_667_000L
         val berlin = testZone("Europe/Berlin")

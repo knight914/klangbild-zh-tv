@@ -1,0 +1,45 @@
+name: Build Klangbild zh-Hans
+on:
+  push:
+    branches: ['build/zh-hans-20261201*']
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android platform and tools
+        shell: bash
+        run: sdkmanager 'platforms;android-37' 'build-tools;37.0.0'
+      - name: Compile and sign debug APK
+        run: ./gradlew --no-daemon :androidApp:assembleDebug '-Pklangbild.versionName=2026.11.5 (zh-Hans)' --stacktrace
+      - name: Verify signed APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          bt="$ANDROID_HOME/build-tools/37.0.0"
+          mkdir -p dist
+          cp androidApp/build/outputs/apk/debug/androidApp-debug.apk dist/Klangbild-2026.11.5-zh-Hans.apk
+          apk=dist/Klangbild-2026.11.5-zh-Hans.apk
+          "$bt/apksigner" verify --verbose --print-certs "$apk" > dist/signature.txt
+          "$bt/zipalign" -c -P 16 4 "$apk"
+          "$bt/aapt2" dump badging "$apk" > dist/badging.txt
+          rg -F "package: name='io.github.hazymorning.klangbild.zh.debug'" dist/badging.txt
+          rg -F '简体中文' dist/badging.txt
+          "$bt/aapt2" dump xmltree --file res/xml/locales_config.xml "$apk" > dist/locales.txt
+          rg -F 'zh-Hans' dist/locales.txt
+          (cd dist && sha256sum Klangbild-2026.11.5-zh-Hans.apk > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Klangbild-zh-Hans
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14

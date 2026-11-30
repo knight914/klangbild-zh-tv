@@ -4,6 +4,7 @@ package io.github.hazymorning.klangbild.text
 object TestTexts {
     /** German as in Germany, 24 hours. */
     val german: Texts get() = of(AppLanguage.GERMAN, Locale("de", "DE"))
+    val simplifiedChinese: Texts get() = of(AppLanguage.SIMPLIFIED_CHINESE, Locale("zh", "CN"))
 
     /** English as in the United States, 12 hours unless asked otherwise. */
     fun english(clock24: Boolean = false): Texts = of(AppLanguage.ENGLISH, Locale("en", "US"), clock24)

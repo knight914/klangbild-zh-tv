@@ -195,7 +195,7 @@ object LaunchExtras {
     fun hasStoredExtras(extras: Map<String, Any?>) = canonical(extras).keys.any { it in stored }
 
     /** `klangbild://open?light=subtle&album=off` */
-    const val DEEP_LINK_SCHEME = "klangbild"
+    const val DEEP_LINK_SCHEME = "klangbild-zh"
 
     /**
      * What a link may set: display options and the sleep time, but never the address, token,

@@ -9,6 +9,7 @@ enum class AppLanguage(val tag: String?) {
     SYSTEM(null),
     ENGLISH("en"),
     GERMAN("de"),
+    SIMPLIFIED_CHINESE("zh-Hans"),
     ;
 
     /** The locales whose language the strings are in: the one chosen, else the system's. */
@@ -16,7 +17,15 @@ enum class AppLanguage(val tag: String?) {
 
     companion object {
         /** The choice a language tag stands for ("de-AT" is German); anything else is the system's. */
-        fun of(tag: String?): AppLanguage = entries.firstOrNull { it.tag != null && tag?.substringBefore('-') == it.tag } ?: SYSTEM
+        fun of(tag: String?): AppLanguage {
+            val locale = tag?.let(Locale::forLanguageTag) ?: return SYSTEM
+            return when (locale.uiLanguage) {
+                "en" -> ENGLISH
+                "de" -> GERMAN
+                "zh" -> SIMPLIFIED_CHINESE
+                else -> SYSTEM
+            }
+        }
     }
 }
 
@@ -28,6 +37,19 @@ class Locale(val language: String, val country: String = "") {
      */
     internal var tag: String = toLanguageTag()
         private set
+
+    /** The catalog key, excluding Traditional Chinese from the Simplified Chinese catalog. */
+    internal val uiLanguage: String?
+        get() {
+            if (language != "zh") return language
+            val script = tag.split('-', '_').drop(1).takeWhile { it.length > 1 }
+                .firstOrNull { it.length == 4 && it.all(Char::isLetter) }
+            return when {
+                script != null -> "zh".takeIf { script.equals("Hans", ignoreCase = true) }
+                country in setOf("TW", "HK", "MO") -> null
+                else -> "zh"
+            }
+        }
 
     /** "en-GB", or "de" without a region. */
     fun toLanguageTag(): String = if (country.isEmpty()) language else "$language-$country"
