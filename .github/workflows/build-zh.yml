@@ -31,8 +31,13 @@ jobs:
           unzip -q tools.zip -d tools
           test -f platform/*/android.jar
           test -x tools/*/aapt2
-          mv platform/* "$sdk/platforms/android-37"
+          mv platform/* "$sdk/platforms/android-37.0"
           mv tools/* "$sdk/build-tools/37.0.0"
+          curl --fail --location --retry 2 --max-time 160 https://dl.google.com/android/repository/build-tools_r36_linux.zip -o tools36.zip
+          echo 'b0b6376977657e8ad9b969bacf4093601da2c6fb  tools36.zip' | sha1sum -c
+          unzip -q tools36.zip -d tools36
+          test -x tools36/*/aapt2
+          mv tools36/* "$sdk/build-tools/36.0.0"
           echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
       - name: Compile and sign debug APK
