@@ -61,10 +61,14 @@ jobs:
           "$bt/apksigner" verify --verbose --print-certs "$apk" > dist/signature.txt
           "$bt/zipalign" -c -P 16 4 "$apk"
           "$bt/aapt2" dump badging "$apk" > dist/badging.txt
-          rg -F "package: name='io.github.hazymorning.klangbild.zh.debug'" dist/badging.txt
-          rg -F '简体中文' dist/badging.txt
           "$bt/aapt2" dump xmltree --file res/xml/locales_config.xml "$apk" > dist/locales.txt
-          rg -F 'zh-Hans' dist/locales.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          text = Path('dist/badging.txt').read_text()
+          assert "package: name='io.github.hazymorning.klangbild.zh.debug'" in text, text[:500]
+          assert '简体中文' in text, text[:1000]
+          assert 'zh-Hans' in Path('dist/locales.txt').read_text()
+          PY
           (cd dist && sha256sum Klangbild-2026.11.5-zh-Hans.apk > SHA256SUMS)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
