@@ -31,7 +31,15 @@ jobs:
           unzip -q tools.zip -d tools
           test -f platform/*/android.jar
           test -x tools/*/aapt2
-          mv platform/* "$sdk/platforms/android-37.0"
+          curl --fail --location --retry 2 --max-time 160 https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip -o cli.zip
+          echo 'e025545c62a8e64c7559119566a569fb1dec5f60  cli.zip' | sha1sum -c
+          unzip -q cli.zip -d cli
+          mkdir -p "$sdk/cmdline-tools"
+          mv cli/cmdline-tools "$sdk/cmdline-tools/latest"
+          sm="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          (set +o pipefail; yes | "$sm" --sdk_root="$sdk" --licenses >/dev/null)
+          "$sm" --sdk_root="$sdk" 'platforms;android-37.0'
+          test -f "$sdk/platforms/android-37.0/android.jar"
           mv tools/* "$sdk/build-tools/37.0.0"
           curl --fail --location --retry 2 --max-time 160 https://dl.google.com/android/repository/build-tools_r36_linux.zip -o tools36.zip
           echo 'b0b6376977657e8ad9b969bacf4093601da2c6fb  tools36.zip' | sha1sum -c
