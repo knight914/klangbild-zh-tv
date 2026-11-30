@@ -18,7 +18,23 @@ jobs:
           java-version: '21'
       - name: Install Android platform and tools
         shell: bash
-        run: sdkmanager 'platforms;android-37' 'build-tools;37.0.0'
+        run: |
+          set -euo pipefail
+          sdk="$RUNNER_TEMP/klangbild-sdk"
+          mkdir -p "$sdk/platforms" "$sdk/build-tools" "$RUNNER_TEMP/klangbild-sdk-unpack"
+          cd "$RUNNER_TEMP/klangbild-sdk-unpack"
+          curl --fail --location --retry 2 --max-time 160 https://dl.google.com/android/repository/platform-37.0_r02.zip -o platform.zip
+          curl --fail --location --retry 2 --max-time 160 https://dl.google.com/android/repository/build-tools_r37_linux.zip -o tools.zip
+          echo 'ed8ebf7f8822a4de5686d427f237d2fa30ff7410  platform.zip' | sha1sum -c
+          echo '70954e99f4c3d9d46ee70fa32624672fe7cd6ebe  tools.zip' | sha1sum -c
+          unzip -q platform.zip -d platform
+          unzip -q tools.zip -d tools
+          test -f platform/*/android.jar
+          test -x tools/*/aapt2
+          mv platform/* "$sdk/platforms/android-37"
+          mv tools/* "$sdk/build-tools/37.0.0"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
       - name: Compile and sign debug APK
         run: ./gradlew --no-daemon :androidApp:assembleDebug '-Pklangbild.versionName=2026.11.5 (zh-Hans)' --stacktrace
       - name: Verify signed APK
