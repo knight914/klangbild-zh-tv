@@ -2,6 +2,14 @@
 
 > 基于 [hazymorning/Klangbild](https://github.com/hazymorning/Klangbild) v2026.11.5 的非官方简体中文衍生版本。原应用及核心功能由 **hazymorning 与上游贡献者**开发；本仓库只提供简体中文适配、独立包名构建和中文部署说明，不冒充官方项目。
 
+## 快速入口
+
+- **[下载中文 APK 与 SHA256](https://github.com/knight914/klangbild-zh-tv/releases/tag/zh-hans-v2026.11.5-1)**
+- **[Music Assistant 配合玩法与验收教程](docs/music-assistant-playbook.md)**：电视出声、Pro 大屏歌词、双来源显示、遥控、后台投放与全屋组边界。
+- **[AI 部署指南](AGENTS.md)**：给 AI 拉取仓库后执行的安全步骤。
+
+当前 Release APK 对应源码构建 `f27bc9bd` / Actions `46486321998`；发布标签还包含后续文档更新，不代表 APK 重新编译。安装包以 Release 内 SHA256SUMS 为准。
+
 ## 鸣谢与许可证
 
 感谢 **[hazymorning](https://github.com/hazymorning)** 开源 Klangbild，让 Android TV 能展示 Home Assistant / Music Assistant 的播放信息，并通过 Sendspin 播放音乐。
