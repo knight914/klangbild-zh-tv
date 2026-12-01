@@ -1,151 +1,151 @@
-# Klangbild
+# Klangbild 简体中文：让电视成为 Music Assistant 播放器
 
-<picture>
-  <source media="(prefers-reduced-motion: no-preference)" srcset="docs/screenshots/film.avif" type="image/avif">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/mockup-now-playing.jpg">
-  <img src="docs/screenshots/mockup-now-playing-light.jpg" alt="The album cover on a TV next to the song that's playing">
-</picture>
+> 基于 [hazymorning/Klangbild](https://github.com/hazymorning/Klangbild) v2026.11.5 的非官方简体中文衍生版本。原应用及核心功能由 **hazymorning 与上游贡献者**开发；本仓库只提供简体中文适配、独立包名构建和中文部署说明，不冒充官方项目。
 
-Klangbild is an Android TV app that shows what's playing, and it's mostly there to look nice. The idea is to have it running in the background, where it just adds a bit to the mood.
+## 鸣谢与许可证
 
-<a href="https://github.com/hazymorning/Klangbild/releases/latest/download/klangbild.apk"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/download-button-dark.png"><img src="docs/screenshots/download-button-light.png" width="257" alt="Download for Android TV"></picture></a>
+感谢 **[hazymorning](https://github.com/hazymorning)** 开源 Klangbild，让 Android TV 能展示 Home Assistant / Music Assistant 的播放信息，并通过 Sendspin 播放音乐。
 
-## What it does
+- [Klangbild 原项目](https://github.com/hazymorning/Klangbild) · [官方发行版](https://github.com/hazymorning/Klangbild/releases)
+- [原项目 README（本仓库保留副本）](README.upstream.md)
+- [Music Assistant](https://github.com/music-assistant/server) · [Sendspin](https://www.sendspin-audio.com/) · [Home Assistant](https://www.home-assistant.io/)
+- 保留原作者版权声明和 [MIT LICENSE](LICENSE)。汉化适配与本教程由 knight914 整理。请把原应用功能的贡献归于原作者。
 
-It works with any speaker that's set up in Home Assistant, but it's mostly meant to be used with Music Assistant, since that lets it also show the [queue](#queue), lyrics, a few sentences about the artist and audiobook chapters. It can show what's playing in a few different ways, the music itself still gets picked in whatever app is already in use.
+## 这是什么
 
-![The same song twice, on the light background by day and on the dark one at night](docs/screenshots/day-and-night.jpg)
+Klangbild 是电视端音乐展示与 Sendspin 播放应用，不是独立音乐源。仍用 Music Assistant 选歌、管理队列和切换输出；电视可以自己出声，也可以只展示其他音箱正在播什么。
 
-**A few other things it can do:**
+本文从原版部署遇到英文菜单不便入手，介绍简体中文版的安装、配对、歌词、进度条和多房间显示。**安装中文包并不等于证明所有电视的出声、歌词或拖动同步都正常，仍需逐项验收。**
 
-✓ HA actions as quick settings<br>
-✓ HA entity values on the screen<br>
-✓ HA notifications next to the time<br>
-✓ Smart lights in the cover color<br>
-✓ Show what plays on other speakers<br>
-✓ Screen off while no one is in the room<br>
-✓ The cover at full height, edge to edge<br>
-✓ Music on the TV itself (Sendspin)
+### 官方本来有中文吗？
 
-## More
+截至 2026-12-01，本次核查的官方 v2026.11.5 与 main 只有英语、德语词库和对应语言声明，未内置简体中文。不能据此断言互联网绝对没有第三方汉化版；本仓库是从官方源码添加简体中文，不是转发一个已核实的现成中文 APK。
 
-<details>
-<summary><a name="setup"></a><b>Setting it up</b></summary>
-<br>
+## 环境要求
 
-You need Home Assistant and a TV or box with Android TV 9 or later. Klangbild isn't on Google Play, so you'll need to install the APK from the [latest release](https://github.com/hazymorning/Klangbild/releases/latest) yourself.
+- Android TV / 电视盒子 Android 9（API 28）及以上。
+- 已运行并可登录的 Home Assistant。
+- Music Assistant **2.10.7 或以上**，本文基于 2.10.8；更新版本兼容性以实际测试为准。
+- 手机、电视能访问 HA 和 MA；电视还必须能直接访问 MA 的 **8927/TCP Sendspin** 服务。网页能打开，不等于 8927 已通。
+- 示例地址统一使用占位符：`HA_HOST:8123`、`MA_HOST:8095`、`TV_IP:8765`，请替换为自己的地址。不要照抄其他家庭的地址、实体 ID 或配对码。
 
-The first time you open Klangbild, it shows a QR code. Scan it with your phone, sign in to Home Assistant and choose the speaker your music plays on. Everything happens on the phone, because no one likes typing on a remote. On the same page you can add Music Assistant, speakers in other rooms, presence sensors, the lights behind your TV and a few buttons of your own for the quick settings, but all of that can wait. To change anything later, choose Set up on phone under System in the TV's settings.
+## 安装与中文版本
 
-> **Important**<br>
-> If Music Assistant plays your music, your speaker usually shows up twice in the list, once from its own integration and once from Music Assistant. Choose the one marked Music Assistant, since only that one brings the queue, the lyrics and everything else Music Assistant knows about the song.
+本仓库的已构建版本：
 
-</details>
+| 项目 | 值 |
+|---|---|
+| 基础版本 | 官方 v2026.11.5 |
+| 应用名称 | Klangbild 简体中文 |
+| 独立包名 | `io.github.hazymorning.klangbild.zh.debug` |
+| 官方包名 | `io.github.hazymorning.klangbild` |
+| 中文版性质 | 源码构建、非官方 debug 签名，与官方版并存 |
 
-<details>
-<summary><b>TV remote</b></summary>
-<br>
+从本仓库成功的 **Actions → Build Klangbild zh-Hans → Artifacts** 下载 `Klangbild-zh-Hans`，解压后安装 APK。Artifact 有保留期，需要登录且具有仓库访问权；不要把它当永久公开下载链接。以对应构建内 `SHA256SUMS` 为准。
 
-| Button | Action |
-| --- | --- |
-| OK | Play or pause (hold to open the settings) |
-| Left / Right | Previous or next song (hold to seek) |
-| Up | Open the settings |
-| Down | Open the quick settings |
+安装后若仍是英文，在 `Settings → System → Language` 选择“简体中文”。手机配对页沿用电视 App 的语言。
 
-> In the settings you can change what some of the buttons do, for example to have up and down change the volume.
+**不能直接覆盖官方包：**签名和包名不同，中文版本需要单独配对。先保留官方版，中文版验收后再卸载官方版；卸载会删除官方版自己的设置，不应清除中文版数据。不要同时启动两版的手机设置服务，以免端口冲突。
 
-</details>
+ADB 示例（仅自己的设备）：
 
-<details>
-<summary><a name="queue"></a><b>Views and the queue</b></summary>
-<br>
-
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <img src="docs/screenshots/mockup-queue-off.jpg" alt="The normal view: one large album cover on its own colors, on a TV in a room lit by a lamp and candles"><br>
-      <b>Normal</b>
-    </td>
-    <td width="33%" valign="top">
-      <img src="docs/screenshots/mockup-queue-list.jpg" alt="The queue as a list: the next songs with their small covers beside the album cover, on a TV in a room lit by a lamp and candles"><br>
-      <b>Normal with the queue</b>
-    </td>
-    <td width="33%" valign="top">
-      <img src="docs/screenshots/mockup-cover-flow.jpg" alt="Cover Flow: the covers side by side, on a TV in a room lit by a lamp and candles"><br>
-      <b>Cover Flow</b>
-    </td>
-  </tr>
-</table>
-
-Press the down button on the remote to open the quick settings. View switches between the normal view, the cover edge to edge and Cover Flow, and Queue adds a list of the next songs beside the cover. The list only works once you've added Music Assistant during setup, and until then Cover Flow mostly shows the covers of songs you've already heard.
-
-</details>
-
-<details>
-<summary><b>Automations</b></summary>
-<br>
-
-If your TV is connected to Home Assistant through the Android Debug Bridge integration, an automation like this one opens Klangbild whenever your speaker starts playing:
-
-```yaml
-triggers:
-  - trigger: state
-    entity_id: media_player.living_room
-    to: playing
-actions:
-  - action: media_player.select_source
-    target:
-      entity_id: media_player.tv
-    data:
-      source: io.github.hazymorning.klangbild
+```sh
+adb connect TV_IP:5555
+adb install Klangbild-2026.11.5-zh-Hans.apk
 ```
 
-The two entity IDs are only examples, so put in the ones for your own speaker and TV.
+部分电视的 ADB 文件传输不稳定。发生超时先检查目标文件大小和 SHA256，不要安装截断文件；可改用电视允许的本地安装方式。避免长期开放 ADB 或对外暴露配对端口。
 
-Home Assistant can also send notifications to the TV, which show up next to the time for a few seconds. Turn on Notifications under Information in the settings, and the TV appears in Home Assistant as a device you can send them to, just like a phone.
+## 首次配对：HA 与 MA 是两份授权
 
-```yaml
-actions:
-  - action: notify.mobile_app_living_room_tv
-    data:
-      title: Laundry
-      message: Done
+1. 打开电视上的“**Klangbild 简体中文**”，扫码，或同网手机打开 `http://TV_IP:8765`，输入电视当前显示的六位设置码。
+2. 填 HA 地址，点“使用 Home Assistant 登录”，在 **HA 自己的登录页**完成授权，再返回设置页。设置码不是 HA 密码。
+3. 在 Music Assistant 一节填 MA 地址，以及 MA 内“设置 → 个人资料”创建的长期访问令牌。建议使用普通电视专用账号，而不是长期管理员令牌。
+4. 勾选“**在这台电视上播放**”。在“音箱”中选择“**此电视**”，保存。
+5. 手机 MA 的输出列表会出现新的 Sendspin 电视播放器。将它命名为“客厅电视（Klangbild 中文版）”之类，和原生 DLNA / AirPlay 区分。
+
+**令牌只粘贴到自己的配对页，不发聊天、不截图、不提交仓库。**若泄露，在 MA 撤销对应令牌后重建；不要误撤销 HA 集成或其他设备的令牌。不能把“已登录 HA”等同于“已授权 MA”。
+
+## 三个容易混淆的设置
+
+### 1. 音箱：电视跟随谁
+
+这里的“音箱”其实是**主播放器 / 显示来源**，不是电视内置喇叭与回音壁的硬件选择。
+
+- **此电视**：电视自己播放，画面跟随本机音乐，遥控器控制本机。
+- **小米智能音箱 Pro**：声音由 Pro 发出，电视显示并控制 Pro 的播放，不会自动把声音转到电视。
+
+同一设备可能以原生集成、DLNA、MA 播放器多次出现；优先选择标有 **Music Assistant** 的实体，才能获得 MA 队列和歌词。实体名、历史实体 ID 可能与实物不一致，应结合 MA 玩家 ID、当前在线状态和实际设备确认，不能只看名字。
+
+### 2. 其他房间的音乐：备用显示
+
+希望“电视自己播时显示电视；电视没播而 Pro 播时显示 Pro”，这样设置：
+
+- 主“音箱”选 **此电视**。
+- “其他房间的音乐”只勾选**真实在线的 MA 小米 Pro**。
+- 保存。电视自身播放优先，空闲时显示备用房间的音乐。
+
+这不会创建同步组，不会把 Pro 的声音复制到电视，也不会保证电视在关闭、其他 App 前台或待机时自动跳出播放页。首先让 Klangbild 保持打开，验证来源切换。
+
+### 3. 在此电视播放：退出后还能不能投
+
+`系统 → 在此电视播放`：
+
+- **应用打开时**：退出后电视可能从 MA 输出中离线，避免干扰其他 App。
+- **始终可用**：正常退出后仍可接收投放；收到本机播放时可能唤起音乐画面。
+
+强行停止、系统回收后台、断电、电视深度待机均可能使其离线，“始终可用”不等于关机可投，也不是保证跨 App 自动拉起任意房间播放页。
+
+## 歌词和遥控器
+
+歌词**默认关闭**。在电视播放页按 **↓** 打开快捷设置，左右选择“歌词”，按确定开启；或者长按确定打开设置，在“信息 → 歌词”开启。如果上下键被设置为音量，请用长按确定。
+
+- 必须连接 MA，当前音乐需要有可用的**带时间轴歌词**和时长。
+- 只有普通歌词、没有 LRC 时，不能保证逐句显示。
+- “已开启”但灰暗，可能是歌曲没有可用同步歌词，不是中文字体坏了。
+- 中文化只翻译界面，不翻译歌曲、艺人、歌词正文，也不补齐所有歌词源。
+
+遥控器默认：确定播放/暂停，长按确定设置；左右切歌，长按左右定位；上设置，下快捷设置。可以在 App 中自定义，按键行为以实际设置为准。
+
+## 为什么绕开原生 DLNA
+
+本文这次海信实测中，原生 DLNA 曾出现只打开界面、时长 00:00。改逐曲 MP3 并提供长度后能显示进度，但 MA 从断点发剩余片段，电视从零计时，手机原曲时间与电视不一致。一次完整静态 MP3 的原生跳转成功，只能证明电视可定位那份文件，**不能冒充 MA 手机拖动已经修好**。
+
+此外 MA 2.10.8 的 DLNA 元数据发送路径没有传歌词/LRC 引用。手机 MA 有歌词，并不证明电视原生 DLNA 页面收到歌词；也不能据此断言所有电视完全不支持歌词。
+
+Klangbild 通过 Sendspin 播放、另通过 MA 队列/歌词接口展示，绕开这条原生 DLNA 链路。不要只看名字继续投原来那个 DLNA“客厅电视”，应该选新注册的 Klangbild 输出。
+
+## 验收清单
+
+- [ ] 播放时电视实际有声音，而不只是 MA 进度在走。
+- [ ] 手机前拖、后拖、暂停后拖动，电视时间和听到的原曲位置对应。
+- [ ] 当前曲目有 LRC，开启歌词后逐句显示并跟随跳转。
+- [ ] 上一首/下一首、队列连续播放、音量正常。
+- [ ] 主“此电视”与备用 Pro 的画面切换正确。
+- [ ] 若设置始终可用，正常退到首页后能重新投放。
+
+本次部署已确认中文 APK 安装、独立配对、Sendspin 在线，以及主/备用来源配置保存；没有把所有实际声音、歌词、拖动和后台场景一概宣称通过。
+
+## 编译与汉化范围
+
+源码基于官方 tag `v2026.11.5`（`b8b0b441cbaebd40840651cd1340b4cbaa3daf4f`）。保留源代码和 MIT 授权。
+
+- 412 个普通界面字符串，3 组中文复数、数字词、语言选择及日期格式。
+- 手机配对页及动态提示；保留实体 ID、URL、格式参数和产品名。
+- Android 9+，JDK 21、Gradle 9.8.1、Android Platform 37.0。实际构建使用对应 Build Tools，见工作流。
+- `.github/workflows/build-zh.yml` 在构建分支运行，生成 debug APK 后检查签名、zipalign、独立包名、`zh-Hans` 和 SHA256，再上传 Artifact；不自动发布 Release。
+
+```sh
+./gradlew :androidApp:assembleDebug \
+  '-Pklangbild.versionName=2026.11.5 (zh-Hans)'
 ```
 
-The action is named after your TV, so look for it under the TV's own name.
+这是独立签名版本，不是官方发布；后续同包升级要保留同一签名密钥。若更换 runner 重新生成 debug 密钥，不能假设可覆盖旧版，先核对签名并备份设置。不要把签名私钥放进仓库。
 
-> Home Assistant can only reach the TV while Klangbild is open, and otherwise the action fails. In an automation that does more than that, add `continue_on_error: true` to it.
+## 安全与排障
 
-</details>
-
-<details>
-<summary><b>Music on the TV itself</b></summary>
-<br>
-
-With Music Assistant 2.10.7 or later, the TV can become one of its speakers and play in time with the others over Sendspin. Once "Play here" is on, under System in the settings or with the box on the setup page, it shows up in Music Assistant under its own name while Klangbild is open. Set to "Always", it keeps playing even while Klangbild is closed.
-
-> **Important**<br>
-> "Play here" makes the TV a speaker, but Klangbild keeps following the speaker chosen on the setup page. To have it follow the TV, open Home Assistant under System in the settings, scan the code, choose "This TV" as the speaker and save.
-
-</details>
-
-<details>
-<summary><b>Compatibility</b></summary>
-<br>
-
-Klangbild needs Android TV 9 or later. Streaming sticks work too if their system is based on Android 9 or newer, which rules out some older ones.
-
-Since the TV can stay on for hours, the whole picture drifts slowly by a few pixels, which helps keep an OLED screen from burning in.
-
-</details>
-
-<details>
-<summary><b>Data privacy</b></summary>
-<br>
-
-Klangbild has no accounts and doesn't track you. Your Home Assistant login is stored encrypted on the TV and never goes anywhere but your own Home Assistant. With Notifications on, it tells your Home Assistant the TV's name and model, so it can list the TV as a device.
-
-It asks GitHub for a new version only when you press OK on Update under System in the settings. If you turn on Check for updates there, it also asks when it starts, at most once a day.
-
-</details>
+- 不公开 HA 配置、账号、令牌、ADB 密钥、配对码、私人截图、家庭设备映射及真实内网地址。
+- 设备多先辨别**真实在线**与历史缓存；不要批量删除所有同名实体，有些是自动化和其他集成的有效入口。
+- 配对服务仅在设置过程中使用；设置码可能更新，不要复用旧截图里的码。
+- 遇到歌词、网络或播放器问题，先记录客户端/MA版本、当前输出协议和错误；避免反复重启整个 HA。
+- 本仓库只整理这次版本的实践，不承诺所有品牌、固件、音源、未来版本均兼容。
